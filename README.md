@@ -33,7 +33,7 @@ description: ...
 defaults:
   - scope: { path: "" }
     values:
-      layout: default   # or "keyboard" or "minimal"
+      layout: default   # or "keyboard"
 ```
 
 No `plugins:` entry needed — only add one for something genuinely specific to
@@ -45,9 +45,14 @@ diverge, an override (see "Overriding in a consumer repo" below).
 
 | Layout | Who uses it | Features |
 |--------|-------------|----------|
-| `default` | `lang-*`, `shared-*`, `wordguess-*` | Full — TOC sidebar, hamburger sitemap, Prism, Mermaid, dark mode |
+| `default` | `lang-*`, `dict-*`, `speech-*`, `shared-*`, `wordguess-*` | Full — TOC sidebar, hamburger sitemap, Prism, Mermaid, dark mode |
 | `keyboard` | `keyboard-*` | `default` + iframe resize handler for embedded keyboard previews |
-| `minimal` | `dict-*`, `speech-*` | Stripped-down — no TOC sidebar, no Mermaid, no Prism (for list/table-heavy sites) |
+| `typosreport` | single pages, via front matter | Standalone full-page shell for the accuracy / typos-report viewer (not wrapped in the site layout) |
+
+Mermaid diagrams are rendered in the browser: `default.html` loads the
+latest Mermaid from jsDelivr (unversioned, so new releases apply at once), and
+`assets/js/mermaid-init.js` turns ```` ```mermaid ```` code blocks into
+diagrams in the site's light or dark theme. There is no build-time SVG step.
 
 ## Reading `generated/docs-data` (badges, test logs, accuracy report)
 
