@@ -4,10 +4,11 @@ function updateMermaidTheme() {
   const isDark = theme === 'dark' ||
                 (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
 
+  // Mermaid 13: 'default' og 'dark' er dei nye standardtema (ikkje
+  // 'classic'/'classic-dark'). darkMode er overflødig: temaet styrer fargane.
   mermaid.initialize({
     startOnLoad: false, // Endra til false for å handtera oppteikning sjølv
-    theme: isDark ? 'dark' : 'default',
-    darkMode: isDark
+    theme: isDark ? 'dark' : 'default'
   });
 
   // Finn alle pre-element med mermaid klasse og teikn diagramma
@@ -25,8 +26,8 @@ function updateMermaidTheme() {
     el.parentElement.parentNode.replaceChild(div, el.parentElement);
   });
 
-  // Teikn alle Mermaid-diagram på nytt
-  mermaid.init();
+  // Teikn alle Mermaid-diagram (mermaid.init() er avlegs; bruk run())
+  mermaid.run({ querySelector: '.mermaid' });
 }
 
 // Køyr før Prism for å unngå konfliktar
@@ -48,4 +49,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Oppdater ved tema-endringar
 document.addEventListener('themeChanged', updateMermaidTheme);
-window.matchMedia('(prefers-color-scheme: dark)').addListener(updateMermaidTheme);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateMermaidTheme);
